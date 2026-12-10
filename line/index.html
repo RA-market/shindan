@@ -26,7 +26,7 @@
     <p>LINE の中で、転職診断と相談ができます。自動で開かないときは、下のボタンを押してください。</p>
     <a class="btn" id="goBtn" href="https://line.me/R/ti/p/%40393jxxwx">LINE で開く</a>
   </div>
-  <p class="note">このページは、リンクが押された回数だけを数えています（どこから来たかのラベルつき。記録は Google フォームに送っています）。名前や連絡先は送りません。Cookie も使いません。</p>
+  <p class="note">このページでは、ページが表示された回数とLINEを開こうとした回数を、流入元のラベルとともにGoogleフォームへ記録します。友だち追加したかどうかや個人の特定はできません。名前・連絡先は送りません。Cookieは使いません。</p>
 </main>
 
 <script>
@@ -38,6 +38,7 @@ const LINE_URL_DEFAULT = "https://line.me/R/ti/p/%40393jxxwx";
    LINE の分析 > 友だち > 追加経路 で、入口ごとの友だち追加が見られる (20人未満は非表示)。
    作った経路は LINE 側で編集・削除できない。新しい入口を足すときは、LINE で経路を作ってからここに足す */
 const LINE_URL_BY_SRC = {
+  instagram_miman: "https://lin.ee/53i1BCAC", // 2026-12-10: Instagram / @miman_tensyoku プロフィール
   x_profile: "https://lin.ee/6m9jzvA",      // 経路 X / @nagara_en プロフィール
   qiita_profile: "https://lin.ee/WVDKibU",  // 経路 Qiita / @dopa_en プロフィール
   tiktok_error: "https://lin.ee/StVHxjI",   // 経路 TikTok / @error_daisuki プロフィール
@@ -45,7 +46,7 @@ const LINE_URL_BY_SRC = {
 };
 const TRACK_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfIBU9QjyjfLQvm8dHK5sec1_okTYgSieXeJ2wvTDoewSwIuA/formResponse";
 const TRACK_FIELD = "entry.373792171";
-const SRC_ALLOWED = ["x_profile", "x_fixed", "x_post", "qiita_profile", "qiita_article", "tiktok_dopa", "tiktok_error", "tiktok_why", "line_menu", "line_greeting", "line_msg", "share"];
+const SRC_ALLOWED = ["instagram_miman", "x_profile", "x_fixed", "x_post", "qiita_profile", "qiita_article", "tiktok_dopa", "tiktok_error", "tiktok_why", "line_menu", "line_greeting", "line_msg", "share"];
 const PARAMS = new URLSearchParams(location.search);
 const SRC = (() => {
   const v = (PARAMS.get("src") || "").toLowerCase();
@@ -77,11 +78,17 @@ function whenVisible(fn) {
   });
 }
 document.getElementById("goBtn").href = LINE_URL;
-document.getElementById("goBtn").addEventListener("click", () => track("entry_button"));
+document.getElementById("goBtn").addEventListener("click", () => {
+  track("entry_button");
+  track("entry_outbound", "manual");
+});
 // ?stay=1 のときは自動で移らない（表示の確認用）
 if (!IS_BOT) whenVisible(() => {
   track("entry_click");
-  if (PARAMS.get("stay") !== "1") setTimeout(() => location.replace(LINE_URL), 400);
+  if (PARAMS.get("stay") !== "1") setTimeout(() => {
+    track("entry_outbound", "auto");
+    location.replace(LINE_URL);
+  }, 400);
 });
 </script>
 </body>
