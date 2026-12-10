@@ -261,7 +261,7 @@ const MEETING_TEXT = "";
    ?test=1 を付けて一度開くと、その端末からの記録はテストとして分けられる（?test=0 で戻す）。 */
 const TRACK_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfIBU9QjyjfLQvm8dHK5sec1_okTYgSieXeJ2wvTDoewSwIuA/formResponse";
 const TRACK_FIELD = "entry.373792171";
-const SRC_ALLOWED = ["x_profile", "x_fixed", "x_post", "qiita_profile", "qiita_article", "tiktok_dopa", "tiktok_error", "tiktok_why", "line_menu", "line_greeting", "line_msg", "share"];
+const SRC_ALLOWED = ["instagram_miman", "x_profile", "x_fixed", "x_post", "qiita_profile", "qiita_article", "tiktok_dopa", "tiktok_error", "tiktok_why", "line_menu", "line_greeting", "line_msg", "share"];
 const PARAMS = new URLSearchParams(location.search);
 const SRC = (() => {
   const v = (PARAMS.get("src") || "").toLowerCase();
